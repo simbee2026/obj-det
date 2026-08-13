@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<script>(function(){try{var t=localStorage.getItem("oh_theme");if(!t){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Object Hunt — สมัครสมาชิก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Sarabun:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="intro-loader">
+  <div class="intro-mark">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="dot"></div>
+  </div>
+  <span class="intro-word">Object Hunt</span>
+  <span class="intro-sub" data-i18n="intro_sub">กำลังเตรียมเกม…</span>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect x="1" y="1" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="19" y="1" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="1" y="19" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="19" y="19" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <circle cx="14" cy="14" r="5" fill="var(--success)"/>
+      </svg>
+      <span class="dash">Object Hunt</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">หน้าแรก</a></li>
+      <li><a href="login.html" data-i18n="nav_login">เข้าสู่ระบบ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button data-lang="th">TH</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" title="สลับธีมสว่าง/มืด" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1 data-i18n="register_title">สมัครสมาชิก</h1>
+    <p style="margin-bottom:26px;" data-i18n="register_lead">สร้างบัญชีเพื่อบันทึกความคืบหน้าการล่าของคุณ</p>
+
+    <form id="register-form" novalidate>
+      <div class="field" id="field-name">
+        <label for="name" data-i18n="label_name">ชื่อเล่น</label>
+        <input type="text" id="name" name="name" autocomplete="nickname" />
+        <div class="error" data-i18n="err_name">กรุณากรอกชื่อเล่น</div>
+      </div>
+      <div class="field" id="field-email">
+        <label for="email" data-i18n="label_email">อีเมล</label>
+        <input type="email" id="email" name="email" autocomplete="email" />
+        <div class="error" data-i18n="err_email">กรุณากรอกอีเมลให้ถูกต้อง</div>
+      </div>
+      <div class="field" id="field-password">
+        <label for="password" data-i18n="label_password">รหัสผ่าน</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" />
+        <div class="error" data-i18n="err_password">รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร</div>
+      </div>
+      <div class="field" id="field-confirm">
+        <label for="confirm" data-i18n="label_confirm">ยืนยันรหัสผ่าน</label>
+        <input type="password" id="confirm" name="confirm" autocomplete="new-password" />
+        <div class="error" data-i18n="err_confirm">รหัสผ่านไม่ตรงกัน</div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block brackets" data-i18n="register_submit">สมัครสมาชิก</button>
+    </form>
+
+    <p class="form-foot">
+      <span data-i18n="register_has_account">มีบัญชีอยู่แล้ว?</span>
+      <a href="login.html" data-i18n="register_login_link">เข้าสู่ระบบ</a>
+    </p>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

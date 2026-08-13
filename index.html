@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<script>(function(){try{var t=localStorage.getItem("oh_theme");if(!t){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Object Hunt — ตามล่าหาสิ่งของ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Sarabun:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="intro-loader">
+  <div class="intro-mark">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="dot"></div>
+  </div>
+  <span class="intro-word">Object Hunt</span>
+  <span class="intro-sub" data-i18n="intro_sub">กำลังเตรียมเกม…</span>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect x="1" y="1" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="19" y="1" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="1" y="19" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="19" y="19" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <circle cx="14" cy="14" r="5" fill="var(--success)"/>
+      </svg>
+      <span class="dash">Object Hunt</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">หน้าแรก</a></li>
+      <li><a href="register.html" data-i18n="nav_register">สมัครสมาชิก</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button data-lang="th">TH</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" title="สลับธีมสว่าง/มืด" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div data-nav-auth style="display:flex; align-items:center; gap:10px;"></div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div>
+    <span class="eyebrow" data-i18n="hero_eyebrow">เกมจับเวลาล่าสิ่งของด้วยกล้อง</span>
+    <h1><span data-i18n="hero_title_1">ตามล่าหา</span> <span class="accent" data-i18n="hero_title_2">สิ่งของ</span></h1>
+    <p class="lead" data-i18n="hero_lead">
+      ระบบจะสุ่มโจทย์สิ่งของรอบตัวให้ตามหาไปเรื่อยๆ ส่องกล้องไปที่ของจริง AI จะตรวจจับแล้วบอกทันทีว่าเจอหรือยัง หาไม่เจอก็ข้ามได้เลย
+    </p>
+    <div class="hero-actions">
+      <a href="arcade.html" class="btn btn-primary brackets" data-i18n="hero_cta_primary">ทดลองเล่นเลย</a>
+      <button type="button" id="btn-how-to-play" class="btn btn-ghost brackets" data-i18n="hero_cta_secondary">ดูวิธีเล่น</button>
+    </div>
+  </div>
+
+  <div class="viewfinder">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="scanline"></div>
+    <div class="glyphs" id="hero-glyphs"></div>
+    <div class="readout" id="hero-readout-text">กำลังสแกน…</div>
+  </div>
+</header>
+
+<section class="container">
+  <div class="section-head">
+    <span class="eyebrow" data-i18n="items_eyebrow">สิ่งของในเกม</span>
+    <h2 data-i18n="items_title">ตัวอย่างของที่อาจเจอในเกม</h2>
+  </div>
+  <div class="marquee">
+    <div class="item-grid marquee-track" id="item-preview-grid"></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="cta-panel">
+    <h2 data-i18n="cta_title">พร้อมออกล่าแล้วหรือยัง?</h2>
+    <p data-i18n="cta_body">ทดลองเล่นได้เลยแบบไม่ต้องสมัครสมาชิก หรือสมัครเพื่อบันทึกความคืบหน้าของคุณ</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="arcade.html" class="btn btn-primary brackets" data-i18n="cta_guest">เล่นแบบผู้เยี่ยมชม</a>
+      <a href="register.html" class="btn btn-ghost brackets" data-i18n="cta_register">สมัครสมาชิกฟรี</a>
+    </div>
+  </div>
+</section>
+
+<!-- how-to-play quick guide -->
+<div class="modal-backdrop" id="how-to-play-modal">
+  <div class="modal-card brackets">
+    <span class="eyebrow" data-i18n="steps_eyebrow">วิธีเล่น</span>
+    <h1 data-i18n="steps_title">แค่ 3 ขั้นตอนก็เริ่มล่าได้</h1>
+    <div class="howto-steps">
+      <div class="howto-step">
+        <span class="howto-num">1</span>
+        <div>
+          <h3 data-i18n="step1_title">เลือกเวลาเล่น</h3>
+          <p data-i18n="step1_body">เลือกรอบเวลา 60, 120 หรือ 180 วินาที แล้วเริ่มได้เลย</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">2</span>
+        <div>
+          <h3 data-i18n="step2_title">ส่องกล้องหาโจทย์</h3>
+          <p data-i18n="step2_body">ระบบจะสุ่มของให้ตามหา ส่องกล้องไปที่ของจริงรอบตัว หาไม่เจอกดข้ามได้</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">3</span>
+        <div>
+          <h3 data-i18n="step3_title">เก็บคะแนนให้ได้เยอะที่สุด</h3>
+          <p data-i18n="step3_body">เจอถูกต้องได้แต้มทันที สแกนต่อไปเรื่อยๆ จนหมดเวลา แล้วดูสรุปผล</p>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="btn-close-howto" class="btn btn-primary brackets" style="margin-top:8px;" data-i18n="howto_close">เข้าใจแล้ว เริ่มเลย</button>
+  </div>
+</div>
+
+<script src="js/coco-classes.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const HOME_PREVIEW_CLASSNAMES = ["book", "cell phone", "teddy bear", "cat", "dog", "cup", "backpack", "sports ball"];
+
+  function renderItemPreview() {
+    const grid = document.getElementById("item-preview-grid");
+    grid.innerHTML = "";
+    // render the set twice back-to-back so the marquee can loop seamlessly
+    // from -50% back to 0 with no visible seam
+    for (let pass = 0; pass < 2; pass++) {
+      HOME_PREVIEW_CLASSNAMES.forEach((cn) => {
+        const item = ARCADE_ITEMS.find((i) => i.className === cn);
+        if (!item) return;
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.setAttribute("aria-hidden", pass === 1 ? "true" : "false");
+        const label = I18N.current === "en" ? item.labelEn : item.labelTh;
+        card.innerHTML = `<span class="emoji">${item.emoji}</span><span class="label">${label}</span>`;
+        grid.appendChild(card);
+      });
+    }
+  }
+
+  // ---- hero viewfinder: a small looping "AI detection" showcase ----
+  const HERO_SCAN_CLASSNAMES = ["cell phone", "teddy bear", "cup", "cat", "backpack", "book"];
+  let heroCycleTimer = null;
+  let heroCycleIndex = 0;
+
+  function renderHeroGlyphs() {
+    const wrap = document.getElementById("hero-glyphs");
+    wrap.innerHTML = HERO_SCAN_CLASSNAMES.map((cn) => {
+      const item = ARCADE_ITEMS.find((i) => i.className === cn);
+      return `<div class="glyph brackets" data-classname="${cn}"><span class="icon">${item ? item.emoji : ""}</span><span class="tag"></span></div>`;
+    }).join("");
+  }
+
+  function stepHeroScan() {
+    const wrap = document.getElementById("hero-glyphs");
+    const readout = document.getElementById("hero-readout-text");
+    if (!wrap) return;
+    const cards = Array.from(wrap.children);
+    // reset previous card to idle
+    cards.forEach((c) => c.classList.remove("scanning", "show-tag", "hit", "locked"));
+
+    const card = cards[heroCycleIndex % cards.length];
+    if (!card) return;
+    const cn = card.dataset.classname;
+    const item = ARCADE_ITEMS.find((i) => i.className === cn);
+    const label = item ? (I18N.current === "en" ? item.labelEn : item.labelTh) : "";
+    const confidence = 90 + Math.floor(Math.random() * 9);
+
+    card.classList.add("scanning", "locked");
+
+    setTimeout(() => {
+      card.querySelector(".tag").textContent = `${confidence}%`;
+      card.classList.add("show-tag");
+      if (readout) {
+        readout.textContent = `${I18N.t("hero_readout")} ${label} ${confidence}%`;
+      }
+    }, 480);
+
+    setTimeout(() => {
+      card.classList.add("hit");
+      card.classList.remove("scanning");
+      if (readout) readout.classList.add("locked");
+    }, 950);
+
+    setTimeout(() => {
+      if (readout) readout.classList.remove("locked");
+    }, 1650);
+
+    heroCycleIndex = (heroCycleIndex + 1) % cards.length;
+  }
+
+  function startHeroCycle() {
+    clearInterval(heroCycleTimer);
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+    heroCycleIndex = 0;
+    stepHeroScan();
+    heroCycleTimer = setInterval(stepHeroScan, 2100);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderItemPreview();
+    renderHeroGlyphs();
+    startHeroCycle();
+
+    const howto = document.getElementById("how-to-play-modal");
+    document.getElementById("btn-how-to-play").addEventListener("click", () => howto.classList.add("show"));
+    document.getElementById("btn-close-howto").addEventListener("click", () => howto.classList.remove("show"));
+    howto.addEventListener("click", (e) => { if (e.target === howto) howto.classList.remove("show"); });
+
+    document.querySelectorAll(".lang-toggle button").forEach((btn) => {
+      btn.addEventListener("click", () => setTimeout(() => {
+        renderItemPreview();
+        startHeroCycle();
+      }, 0));
+    });
+  });
+</script>
+</body>
+</html>

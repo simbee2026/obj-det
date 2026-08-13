@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<script>(function(){try{var t=localStorage.getItem("oh_theme");if(!t){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Object Hunt — โหมดทดลอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Sarabun:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="intro-loader">
+  <div class="intro-mark">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="dot"></div>
+  </div>
+  <span class="intro-word">Object Hunt</span>
+  <span class="intro-sub" data-i18n="intro_sub">กำลังเตรียมเกม…</span>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect x="1" y="1" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="19" y="1" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="1" y="19" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="19" y="19" width="8" height="8" stroke="var(--primary)" stroke-width="2"/>
+        <circle cx="14" cy="14" r="5" fill="var(--success)"/>
+      </svg>
+      <span class="dash">Object Hunt</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">หน้าแรก</a></li>
+      <li><a href="register.html" data-i18n="nav_register">สมัครสมาชิก</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button data-lang="th">TH</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" title="สลับธีมสว่าง/มืด" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div data-nav-auth style="display:flex; align-items:center; gap:10px;"></div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="container" style="padding-top:32px; padding-bottom:56px;">
+
+  <div class="arcade-topbar">
+    <div class="arcade-target">
+      <span class="emoji" id="target-emoji">🎯</span>
+      <span>
+        <span class="prompt" data-i18n="arcade_find_prompt">หาสิ่งนี้ให้เจอ</span>
+        <span class="name" id="target-name">—</span>
+      </span>
+    </div>
+    <div class="arcade-stats">
+      <span class="score-pill"><span data-i18n="score_label">คะแนน</span>: <span id="score-value">0</span></span>
+      <span class="timer-pill" id="timer-pill">--:--</span>
+    </div>
+  </div>
+
+  <div class="hunt-stage">
+    <div>
+      <div class="video-frame" id="video-frame">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <video id="video" autoplay playsinline muted style="display:none;"></video>
+        <canvas id="overlay" class="overlay"></canvas>
+        <div class="placeholder" id="stage-placeholder">
+          <span style="font-size:32px;">📷</span>
+          <span data-i18n="camera_placeholder">กดเปิดกล้อง หรืออัปโหลดรูปภาพเพื่อเริ่มล่า</span>
+        </div>
+        <div class="scan-indicator" id="scan-indicator">
+          <span class="dot"></span>
+          <span data-i18n="scan_live">กำลังสแกนหา…</span>
+        </div>
+        <div class="found-overlay" id="found-overlay">
+          <div class="found-badge">
+            <div class="found-ring">✓</div>
+            <span class="found-label" id="found-label"></span>
+            <span class="found-sub" data-i18n="found_resume">กำลังเตรียมล่าต่อ…</span>
+          </div>
+        </div>
+        <div class="countdown-overlay" id="countdown-overlay">
+          <span class="countdown-number" id="countdown-number">5</span>
+          <span class="countdown-label" id="countdown-label" data-i18n="countdown_get_ready">เตรียมตัว…</span>
+        </div>
+      </div>
+
+      <div class="control-bar">
+        <button id="btn-skip" class="btn btn-ghost brackets" data-i18n="arcade_skip">ข้ามข้อนี้</button>
+        <button id="btn-upload" type="button" class="btn btn-ghost brackets" data-i18n="arcade_upload_btn">อัปโหลดรูปภาพ</button>
+        <input type="file" id="upload-input" class="upload-input" accept="image/*" />
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <h3 data-i18n="detections_title">สิ่งที่ตรวจพบ</h3>
+      <ul class="detection-list" id="detection-list">
+        <li class="empty" data-i18n="detections_empty">ยังไม่พบวัตถุ</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- start / duration-select modal -->
+<div class="modal-backdrop" id="start-modal">
+  <div class="modal-card brackets">
+    <span class="eyebrow" data-i18n="arcade_eyebrow">โหมดทดลอง</span>
+    <h1 data-i18n="arcade_title">พร้อมล่าสิ่งของหรือยัง?</h1>
+    <p class="lead" data-i18n="arcade_lead">ระบบจะสุ่มโจทย์สิ่งของให้ตามล่าไปเรื่อยๆ เจอถูกได้แต้ม ถ้าหายากกดข้ามได้เลย เลือกเวลาเล่นแล้วเริ่มได้ทันที</p>
+
+    <div id="start-model-status" class="model-status-bar loading" style="justify-content:center; margin-bottom:18px;">
+      <span class="dot"></span>
+      <span data-i18n="arcade_model_loading">กำลังเตรียมระบบ AI…</span>
+    </div>
+
+    <p class="eyebrow" style="justify-content:center; margin-bottom:10px;" data-i18n="arcade_pick_duration">เลือกเวลาเล่น</p>
+    <div class="duration-grid" id="duration-grid">
+      <button class="duration-btn brackets" data-duration="60" disabled>
+        <span class="num">60</span><span class="unit" data-i18n="arcade_duration_unit">วินาที</span>
+      </button>
+      <button class="duration-btn brackets" data-duration="120" disabled>
+        <span class="num">120</span><span class="unit" data-i18n="arcade_duration_unit">วินาที</span>
+      </button>
+      <button class="duration-btn brackets" data-duration="180" disabled>
+        <span class="num">180</span><span class="unit" data-i18n="arcade_duration_unit">วินาที</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- gear-check modal, shown after picking a duration, before the countdown -->
+<div class="modal-backdrop" id="ready-modal">
+  <div class="modal-card brackets">
+    <span class="eyebrow" data-i18n="ready_eyebrow">เช็คความพร้อม</span>
+    <h1 data-i18n="ready_title">เตรียมอุปกรณ์พร้อมแล้วหรือยัง?</h1>
+    <p class="lead" data-i18n="ready_body">อีกไม่กี่วินาทีจะเริ่มนับถอยหลัง ลองเช็คตามนี้ก่อนออกล่า</p>
+    <div class="ready-checklist">
+      <div class="check-row"><span class="mark">✓</span><span data-i18n="ready_check1">เตรียมอนุญาตให้เว็บไซต์ใช้กล้อง (จะมีป๊อปอัปขอสิทธิ์)</span></div>
+      <div class="check-row"><span class="mark">✓</span><span data-i18n="ready_check2">อยู่ในที่ที่มีของให้ตามหารอบตัว แสงสว่างเพียงพอ</span></div>
+    </div>
+    <div class="gameover-actions">
+      <button id="btn-ready-confirm" class="btn btn-primary brackets" data-i18n="ready_confirm">พร้อมแล้ว เริ่มนับถอยหลัง</button>
+      <button id="btn-ready-cancel" class="btn btn-ghost brackets" data-i18n="ready_cancel">ยังไม่พร้อม</button>
+    </div>
+  </div>
+</div>
+
+<!-- upload → crop / adjust modal -->
+<div class="modal-backdrop" id="crop-modal">
+  <div class="modal-card brackets" style="max-width:420px;">
+    <span class="eyebrow" data-i18n="crop_eyebrow">ก่อนส่งรูป</span>
+    <h1 data-i18n="crop_title">ปรับรูปให้พอดีก่อนส่ง</h1>
+    <p class="lead" data-i18n="crop_lead">ลากรูปเพื่อจัดตำแหน่ง และเลื่อนแถบด้านล่างเพื่อซูมเข้า-ออก ให้สิ่งของอยู่ในกรอบชัดเจน</p>
+    <div class="cropper-wrap" id="cropper-wrap">
+      <canvas id="cropper-canvas"></canvas>
+      <span class="cropper-hint">✥ drag</span>
+    </div>
+    <div class="zoom-row">
+      <span class="zoom-icon">🔍</span>
+      <input type="range" id="zoom-slider" min="100" max="400" value="100" />
+    </div>
+    <div class="crop-actions">
+      <button id="btn-crop-confirm" class="btn btn-primary brackets" data-i18n="crop_confirm">ยืนยันส่งรูป</button>
+      <button id="btn-crop-cancel" class="btn btn-ghost brackets" data-i18n="crop_cancel">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- game-over summary modal -->
+<div class="modal-backdrop" id="gameover-modal">
+  <div class="modal-card brackets">
+    <span class="eyebrow" data-i18n="arcade_gameover_eyebrow">หมดเวลา!</span>
+    <h1 data-i18n="arcade_gameover_title">สรุปผลการล่า</h1>
+
+    <div class="gameover-score-label" data-i18n="arcade_gameover_score">เจอทั้งหมด</div>
+    <div class="gameover-score" id="final-score">0</div>
+
+    <p class="eyebrow" style="justify-content:center; margin: 18px 0 4px;" data-i18n="arcade_gameover_items">รายการที่ล่าเจอ</p>
+    <div class="found-chips" id="found-chips"></div>
+
+    <div class="gameover-actions">
+      <button id="btn-play-again" class="btn btn-primary brackets" data-i18n="arcade_play_again">เล่นอีกครั้ง</button>
+      <a href="index.html" class="btn btn-ghost brackets" data-i18n="arcade_back_home">กลับหน้าแรก</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
+<script src="js/coco-classes.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/detector.js"></script>
+<script src="js/arcade.js"></script>
+</body>
+</html>
